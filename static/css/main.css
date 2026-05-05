@@ -1,12 +1,8 @@
-/* ─── Google Fonts ──────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
-/* ─── CSS Variables ──────────────────────────────────────────── */
 :root {
   --font-display: 'Bebas Neue', 'Cabinet Grotesk', cursive;
   --font-body: 'DM Sans', 'Satoshi', sans-serif;
-
-  /* Dark Theme (default) */
   --bg-base: #0d0d14;
   --bg-surface: #13131f;
   --bg-card: #1a1a2e;
@@ -51,7 +47,6 @@
   --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
 }
 
-/* ─── Base ───────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
@@ -67,7 +62,6 @@ body {
   line-height: 1.6;
 }
 
-/* Background pattern */
 body::before {
   content: '';
   position: fixed;
@@ -78,7 +72,6 @@ body::before {
   z-index: 0;
 }
 
-/* ─── Navbar ─────────────────────────────────────────────────── */
 #mainNav {
   background: var(--nav-bg);
   backdrop-filter: blur(20px);
@@ -182,7 +175,6 @@ body::before {
   border-radius: 8px;
 }
 
-/* ─── Flash Messages ─────────────────────────────────────────── */
 .flash-container {
   position: fixed;
   top: 75px;
@@ -235,7 +227,6 @@ body::before {
   line-height: 1;
 }
 
-/* ─── Main Content ───────────────────────────────────────────── */
 .main-content {
   flex: 1;
   position: relative;
@@ -243,7 +234,6 @@ body::before {
   padding-bottom: 60px;
 }
 
-/* ─── Buttons ────────────────────────────────────────────────── */
 .btn {
   font-family: var(--font-body);
   font-weight: 600;
@@ -301,7 +291,6 @@ body::before {
   color: var(--text-primary);
 }
 
-/* ─── Cards ──────────────────────────────────────────────────── */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -319,7 +308,6 @@ body::before {
 
 .card-body { padding: 1.5rem; }
 
-/* ─── Bucket List Cards ──────────────────────────────────────── */
 .bl-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -426,7 +414,6 @@ body::before {
   color: var(--text-muted);
 }
 
-/* ─── Forms ──────────────────────────────────────────────────── */
 .form-label {
   font-size: 0.85rem;
   font-weight: 600;
@@ -469,7 +456,6 @@ body::before {
 
 textarea.form-control { resize: vertical; min-height: 100px; }
 
-/* Color swatches for color picker */
 .color-swatches {
   display: flex;
   gap: 10px;
@@ -490,7 +476,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   transform: scale(1.15);
 }
 
-/* ─── Dashboard Stats ────────────────────────────────────────── */
 .stats-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -541,7 +526,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   margin-top: 2px;
 }
 
-/* ─── Page Headers ───────────────────────────────────────────── */
 .page-header {
   padding: 2.5rem 0 2rem;
 }
@@ -560,7 +544,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   font-size: 0.95rem;
 }
 
-/* ─── Item Cards ─────────────────────────────────────────────── */
 .item-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -686,7 +669,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   color: var(--danger);
 }
 
-/* ─── Search & Filter Bar ────────────────────────────────────── */
 .filter-bar {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -725,7 +707,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   padding-left: 34px !important;
 }
 
-/* ─── Empty State ────────────────────────────────────────────── */
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
@@ -747,7 +728,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   margin-bottom: 8px;
 }
 
-/* ─── Auth Pages ─────────────────────────────────────────────── */
 .auth-wrapper {
   min-height: 100vh;
   display: flex;
@@ -781,7 +761,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   margin-bottom: 2rem;
 }
 
-/* ─── Hero (Landing) ─────────────────────────────────────────── */
 .hero {
   min-height: calc(100vh - 70px);
   display: flex;
@@ -839,7 +818,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   width: 200px;
 }
 
-/* ─── Detail Page Header ─────────────────────────────────────── */
 .list-header {
   padding: 2rem 0 1.5rem;
   border-bottom: 1px solid var(--border);
@@ -861,7 +839,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   margin-bottom: 1.5rem;
 }
 
-/* ─── Form Page ──────────────────────────────────────────────── */
 .form-page {
   max-width: 640px;
   margin: 0 auto;
@@ -876,7 +853,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   box-shadow: var(--shadow-card);
 }
 
-/* ─── Delete Modal ───────────────────────────────────────────── */
 .modal-content {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -896,7 +872,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .modal-title { font-weight: 700; color: var(--text-primary); }
 .modal-body { color: var(--text-secondary); }
 
-/* ─── Footer ─────────────────────────────────────────────────── */
 .site-footer {
   padding: 1.5rem 0;
   border-top: 1px solid var(--border);
@@ -904,7 +879,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   font-size: 0.83rem;
 }
 
-/* ─── Utilities ──────────────────────────────────────────────── */
 .text-accent { color: var(--accent) !important; }
 .text-muted-custom { color: var(--text-muted) !important; }
 .divider { border-color: var(--border); margin: 1.5rem 0; }
@@ -923,7 +897,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   gap: 5px;
 }
 
-/* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .page-title { font-size: 2.2rem; }
   .hero-title { font-size: 3rem; }

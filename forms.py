@@ -20,12 +20,10 @@ class RegistrationForm(FlaskForm):
         if user:
             raise ValidationError('Email already registered.')
 
-
 class LoginForm(FlaskForm):
     email = StringField('Email', validators=[DataRequired(), Email()])
     password = PasswordField('Password', validators=[DataRequired()])
     submit = SubmitField('Sign In')
-
 
 class BucketListForm(FlaskForm):
     title = StringField('Title', validators=[DataRequired(), Length(max=200)])
@@ -53,7 +51,6 @@ class BucketListForm(FlaskForm):
         ('#14b8a6', 'Teal'),
     ])
     submit = SubmitField('Save')
-
 
 class BucketItemForm(FlaskForm):
     title = StringField('Title', validators=[DataRequired(), Length(max=200)])

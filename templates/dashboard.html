@@ -4,7 +4,6 @@
 {% block content %}
 <div class="container">
 
-  <!-- Page Header -->
   <div class="page-header d-flex align-items-end justify-content-between flex-wrap gap-3">
     <div>
       <h1 class="page-title">MY LISTS</h1>
@@ -15,7 +14,6 @@
     </a>
   </div>
 
-  <!-- Stats Row -->
   <div class="stats-row">
     <div class="stat-card">
       <div class="stat-icon purple"><i class="bi bi-collection"></i></div>
@@ -47,7 +45,6 @@
     </div>
   </div>
 
-  <!-- Filter Bar -->
   <form method="GET" action="{{ url_for('dashboard') }}" class="filter-bar">
     <div class="search-input-wrapper">
       <i class="bi bi-search"></i>
@@ -74,7 +71,6 @@
     {% endif %}
   </form>
 
-  <!-- Grid -->
   {% if bucket_lists %}
   <div class="row g-4">
     {% for bl in bucket_lists %}
@@ -102,7 +98,6 @@
             <span style="font-size:0.78rem; font-weight:700; color:{{ bl.color }};">{{ bl.progress }}%</span>
           </div>
         </a>
-        <!-- Quick actions -->
         <div style="position:absolute; top:12px; right:12px; display:flex; gap:5px;">
           <a href="{{ url_for('edit_bucket_list', list_id=bl.id) }}" class="btn-sm-icon" title="Edit">
             <i class="bi bi-pencil"></i>
@@ -132,7 +127,6 @@
   {% endif %}
 </div>
 
-<!-- Delete Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">

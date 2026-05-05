@@ -23,7 +23,6 @@ class User(UserMixin, db.Model):
     def __repr__(self):
         return f'<User {self.username}>'
 
-
 class BucketList(db.Model):
     __tablename__ = 'bucket_lists'
     id = db.Column(db.Integer, primary_key=True)
@@ -51,7 +50,6 @@ class BucketList(db.Model):
 
     def __repr__(self):
         return f'<BucketList {self.title}>'
-
 
 class BucketItem(db.Model):
     __tablename__ = 'bucket_items'

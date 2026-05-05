@@ -1,4 +1,3 @@
-// ─── Theme Toggle ─────────────────────────────────────────────
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
 const html = document.documentElement;
@@ -11,7 +10,6 @@ function setTheme(theme) {
   }
 }
 
-// Init theme
 const savedTheme = localStorage.getItem('theme') || 'dark';
 setTheme(savedTheme);
 
@@ -22,7 +20,6 @@ if (themeToggle) {
   });
 }
 
-// ─── Auto-dismiss flash messages ─────────────────────────────
 setTimeout(() => {
   document.querySelectorAll('.flash-toast').forEach(el => {
     el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
@@ -32,7 +29,6 @@ setTimeout(() => {
   });
 }, 4000);
 
-// ─── Item Toggle (Checkbox) ───────────────────────────────────
 document.querySelectorAll('.item-checkbox').forEach(btn => {
   btn.addEventListener('click', async function () {
     const itemId = this.dataset.itemId;
@@ -53,7 +49,6 @@ document.querySelectorAll('.item-checkbox').forEach(btn => {
         card.classList.remove('completed');
       }
 
-      // Update progress bar
       const progressBar = document.getElementById('progressBar');
       const progressText = document.getElementById('progressText');
       const progressCount = document.getElementById('progressCount');
@@ -61,7 +56,6 @@ document.querySelectorAll('.item-checkbox').forEach(btn => {
       if (progressText) progressText.textContent = data.progress + '%';
       if (progressCount) progressCount.textContent = `${data.completed} / ${data.total} completed`;
 
-      // Update status tag
       const statusTag = card.querySelector('.item-status-tag');
       if (statusTag) {
         statusTag.textContent = data.status === 'completed' ? 'Completed' : 'Pending';
@@ -73,7 +67,6 @@ document.querySelectorAll('.item-checkbox').forEach(btn => {
   });
 });
 
-// ─── Delete Confirmation Modal ────────────────────────────────
 const deleteModal = document.getElementById('deleteModal');
 if (deleteModal) {
   deleteModal.addEventListener('show.bs.modal', function (e) {
@@ -85,7 +78,6 @@ if (deleteModal) {
   });
 }
 
-// ─── Color Swatch Picker ──────────────────────────────────────
 const swatches = document.querySelectorAll('.color-swatch');
 const colorInput = document.getElementById('colorInput');
 
@@ -97,7 +89,6 @@ swatches.forEach(swatch => {
   });
 });
 
-// Mark initial selected swatch
 if (colorInput) {
   const currentColor = colorInput.value;
   swatches.forEach(s => {
@@ -105,7 +96,6 @@ if (colorInput) {
   });
 }
 
-// ─── Animate cards on load ────────────────────────────────────
 const cards = document.querySelectorAll('.bl-card, .item-card, .stat-card');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {

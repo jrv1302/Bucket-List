@@ -6,7 +6,7 @@ from forms import RegistrationForm, LoginForm, BucketListForm, BucketItemForm
 from datetime import datetime
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'bucket-list-secret-key-2024-change-in-production'
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -24,14 +24,11 @@ def load_user(user_id):
 with app.app_context():
     db.create_all()
 
-
-# ─── Auth Routes ──────────────────────────────────────────────
 @app.route('/')
 def index():
     if current_user.is_authenticated:
         return redirect(url_for('dashboard'))
     return render_template('index.html')
-
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -48,7 +45,6 @@ def register():
         return redirect(url_for('dashboard'))
     return render_template('auth/register.html', form=form)
 
-
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
@@ -64,7 +60,6 @@ def login():
         flash('Invalid email or password.', 'danger')
     return render_template('auth/login.html', form=form)
 
-
 @app.route('/logout')
 @login_required
 def logout():
@@ -72,8 +67,6 @@ def logout():
     flash('You have been logged out.', 'info')
     return redirect(url_for('index'))
 
-
-# ─── Dashboard ────────────────────────────────────────────────
 @app.route('/dashboard')
 @login_required
 def dashboard():
@@ -107,8 +100,6 @@ def dashboard():
                            category_filter=category_filter,
                            categories=categories)
 
-
-# ─── Bucket List Routes ────────────────────────────────────────
 @app.route('/list/new', methods=['GET', 'POST'])
 @login_required
 def new_bucket_list():
@@ -126,7 +117,6 @@ def new_bucket_list():
         flash(f'"{bl.title}" created!', 'success')
         return redirect(url_for('view_bucket_list', list_id=bl.id))
     return render_template('lists/form.html', form=form, title='New Bucket List', action='Create')
-
 
 @app.route('/list/<int:list_id>')
 @login_required
@@ -150,7 +140,6 @@ def view_bucket_list(list_id):
 
     return render_template('lists/view.html', bl=bl, items=items, sort=sort, status_filter=status_filter)
 
-
 @app.route('/list/<int:list_id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit_bucket_list(list_id):
@@ -166,7 +155,6 @@ def edit_bucket_list(list_id):
         return redirect(url_for('view_bucket_list', list_id=bl.id))
     return render_template('lists/form.html', form=form, title='Edit Bucket List', action='Update', bl=bl)
 
-
 @app.route('/list/<int:list_id>/delete', methods=['POST'])
 @login_required
 def delete_bucket_list(list_id):
@@ -176,8 +164,6 @@ def delete_bucket_list(list_id):
     flash(f'"{bl.title}" has been deleted.', 'info')
     return redirect(url_for('dashboard'))
 
-
-# ─── Item Routes ───────────────────────────────────────────────
 @app.route('/list/<int:list_id>/item/new', methods=['GET', 'POST'])
 @login_required
 def new_item(list_id):
@@ -198,7 +184,6 @@ def new_item(list_id):
         return redirect(url_for('view_bucket_list', list_id=bl.id))
     return render_template('items/form.html', form=form, bl=bl, title='Add Item', action='Add')
 
-
 @app.route('/list/<int:list_id>/item/<int:item_id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit_item(list_id, item_id):
@@ -216,7 +201,6 @@ def edit_item(list_id, item_id):
         return redirect(url_for('view_bucket_list', list_id=bl.id))
     return render_template('items/form.html', form=form, bl=bl, item=item, title='Edit Item', action='Update')
 
-
 @app.route('/list/<int:list_id>/item/<int:item_id>/toggle', methods=['POST'])
 @login_required
 def toggle_item(list_id, item_id):
@@ -225,7 +209,6 @@ def toggle_item(list_id, item_id):
     item.status = 'completed' if item.status == 'pending' else 'pending'
     db.session.commit()
     return jsonify({'status': item.status, 'progress': bl.progress, 'completed': bl.completed_items, 'total': bl.total_items})
-
 
 @app.route('/list/<int:list_id>/item/<int:item_id>/delete', methods=['POST'])
 @login_required
@@ -237,12 +220,9 @@ def delete_item(list_id, item_id):
     flash(f'"{item.title}" removed.', 'info')
     return redirect(url_for('view_bucket_list', list_id=bl.id))
 
-
-# ─── Context Processor ────────────────────────────────────────
 @app.context_processor
 def inject_now():
     return {'now': datetime.utcnow()}
-
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

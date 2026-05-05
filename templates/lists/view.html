@@ -3,8 +3,6 @@
 
 {% block content %}
 <div class="container">
-
-  <!-- List Header -->
   <div class="list-header">
     <nav style="margin-bottom:1rem;">
       <a href="{{ url_for('dashboard') }}" style="color:var(--text-muted); text-decoration:none; font-size:0.875rem;">
@@ -44,7 +42,6 @@
     </div>
   </div>
 
-  <!-- Progress Section -->
   <div class="progress-section mb-4">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <div>
@@ -63,7 +60,6 @@
     </div>
   </div>
 
-  <!-- Filter/Sort Bar -->
   <form method="GET" class="filter-bar mb-4">
     <select name="status" class="form-select" style="width:auto; min-width:140px;">
       <option value="" {% if not status_filter %}selected{% endif %}>All Status</option>
@@ -84,11 +80,9 @@
     {% endif %}
   </form>
 
-  <!-- Items List -->
   {% if items %}
     {% for item in items %}
     <div class="item-card {% if item.status == 'completed' %}completed{% endif %}" id="item-{{ item.id }}">
-      <!-- Checkbox -->
       <button class="item-checkbox {% if item.status == 'completed' %}checked{% endif %}"
               data-item-id="{{ item.id }}"
               data-list-id="{{ bl.id }}"
@@ -98,7 +92,6 @@
         {% endif %}
       </button>
 
-      <!-- Content -->
       <div class="item-content">
         <div class="item-title">{{ item.title }}</div>
         {% if item.description %}
@@ -122,7 +115,6 @@
         </div>
       </div>
 
-      <!-- Actions -->
       <div class="item-actions">
         <a href="{{ url_for('edit_item', list_id=bl.id, item_id=item.id) }}" class="btn-sm-icon" title="Edit">
           <i class="bi bi-pencil"></i>
@@ -151,8 +143,6 @@
   {% endif %}
 </div>
 
-<!-- Delete Confirm Modal -->
-<!-- Delete Confirm Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" data-bs-backdrop="false" data-bs-keyboard="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
