@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}BucketFlow — Turn Dreams Into Checklists{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="badge-category mb-3">✦ Your life. Organized.</p>
+        <h1 class="hero-title">
+          DREAM<br>
+          <span>BIG.</span><br>
+          DO MORE.
+        </h1>
+        <p class="hero-desc">
+          BucketFlow helps you capture every goal, adventure, and dream — then actually make them happen. One list at a time.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4">
+            <i class="bi bi-rocket-takeoff"></i> Start for Free
+          </a>
+          <a href="{{ url_for('login') }}" class="btn btn-ghost btn-lg px-4">
+            Sign In <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="d-flex gap-4 mt-4">
+          <div>
+            <div style="font-family: var(--font-display); font-size:1.8rem; color:var(--text-primary); letter-spacing:1px;">∞</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Lists</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-display); font-size:1.8rem; color:var(--text-primary); letter-spacing:1px;">FREE</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Always</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-display); font-size:1.8rem; color:var(--text-primary); letter-spacing:1px;">✦</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Goals Tracked</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual ps-lg-4">
+          <div class="floating-card" style="border-top: 3px solid #6366f1;">
+            <div style="font-size:0.72rem; font-weight:700; color:#6366f1; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">✈️ Travel Goals</div>
+            <div style="font-family:var(--font-display); font-size:1.4rem; letter-spacing:1px; color:var(--text-primary); margin-bottom:12px;">ADVENTURES AWAIT</div>
+            <div class="d-flex flex-column gap-2 mb-12">
+              {% for item, done in [('See the Northern Lights', True), ('Hike Machu Picchu', True), ('Explore Tokyo', False), ('Safari in Kenya', False)] %}
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:18px; height:18px; border-radius:5px; background:{% if done %}#10b981{% else %}rgba(255,255,255,0.1){% endif %}; border:2px solid {% if done %}#10b981{% else %}rgba(255,255,255,0.15){% endif %}; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  {% if done %}<i class="bi bi-check-lg" style="color:white; font-size:0.6rem;"></i>{% endif %}
+                </div>
+                <span style="font-size:0.85rem; color:{% if done %}var(--text-muted){% else %}var(--text-primary){% endif %}; {% if done %}text-decoration:line-through;{% endif %}">{{ item }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            <div style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-bottom:5px;">
+                <span>Progress</span><span>50%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width:50%; --card-color:#6366f1;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card floating-card-2" style="border-top: 3px solid #ec4899; animation-delay:1.5s;">
+            <div style="font-size:0.7rem; font-weight:700; color:#ec4899; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">💪 Health</div>
+            <div style="font-family:var(--font-display); font-size:1.1rem; letter-spacing:1px; color:var(--text-primary);">RUN A MARATHON</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Deadline: Dec 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features strip -->
+<section style="padding:3rem 0; border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="row g-4 text-center">
+      {% for icon, title, desc in [
+        ('bi-collection', 'Multiple Lists', 'Organize goals by category — Travel, Health, Career and more.'),
+        ('bi-check2-circle', 'Track Progress', 'Visual progress bars keep you motivated and on track.'),
+        ('bi-calendar3', 'Set Deadlines', 'Add deadlines and priority levels to stay accountable.'),
+        ('bi-shield-lock', 'Private & Secure', 'Your data stays yours. Each account is fully isolated.')
+      ] %}
+      <div class="col-sm-6 col-lg-3">
+        <div style="width:48px;height:48px;border-radius:14px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.3rem;color:var(--accent);">
+          <i class="bi {{ icon }}"></i>
+        </div>
+        <h5 style="font-weight:700; font-size:0.95rem; color:var(--text-primary); margin-bottom:6px;">{{ title }}</h5>
+        <p style="font-size:0.83rem; color:var(--text-secondary); margin:0;">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

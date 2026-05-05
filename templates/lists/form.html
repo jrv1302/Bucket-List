@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — BucketFlow{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="form-page">
+    <!-- Breadcrumb -->
+    <nav style="margin-bottom:1.5rem;">
+      <a href="{{ url_for('dashboard') }}" style="color:var(--text-muted); text-decoration:none; font-size:0.875rem;">
+        <i class="bi bi-grid-3x3-gap me-1"></i>Dashboard
+      </a>
+      <span style="color:var(--text-muted); margin:0 8px;">/</span>
+      <span style="color:var(--text-secondary); font-size:0.875rem;">{{ title }}</span>
+    </nav>
+
+    <div class="form-card">
+      <h1 class="page-title mb-1">{{ title | upper }}</h1>
+      <p class="page-subtitle mb-4">Fill in the details below.</p>
+
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          {{ form.title.label(class="form-label") }}
+          {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else ""), placeholder="e.g. Travel Goals, Life Goals...") }}
+          {% for e in form.title.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.description.label(class="form-label") }}
+          {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""), placeholder="Optional description...") }}
+          {% for e in form.description.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            {{ form.category.label(class="form-label") }}
+            {{ form.category(class="form-select") }}
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Card Color</label>
+            <input type="hidden" id="colorInput" name="color" value="{{ form.color.data or '#6366f1' }}">
+            <div class="color-swatches mt-1">
+              {% for value, label in form.color.choices %}
+              <div class="color-swatch {% if form.color.data == value %}selected{% endif %}"
+                   style="background:{{ value }};"
+                   data-color="{{ value }}"
+                   title="{{ label }}"></div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="d-flex gap-3">
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg"></i> {{ action }} List
+          </button>
+          {% if bl %}
+          <a href="{{ url_for('view_bucket_list', list_id=bl.id) }}" class="btn btn-ghost">Cancel</a>
+          {% else %}
+          <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Cancel</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

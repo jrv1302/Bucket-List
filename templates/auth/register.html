@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Create Account — BucketFlow{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <a href="{{ url_for('index') }}" style="text-decoration:none;">
+        <span style="font-size:2rem; color:var(--accent);">✦</span>
+      </a>
+      <h1 class="auth-title mt-2">JOIN UP</h1>
+      <p class="auth-subtitle">Create your free account and start dreaming big.</p>
+    </div>
+
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), placeholder="e.g. johndoe") }}
+        {% for e in form.username.errors %}
+          <div class="invalid-feedback">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+        {% for e in form.email.errors %}
+          <div class="invalid-feedback">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Min. 6 characters") }}
+        {% for e in form.password.errors %}
+          <div class="invalid-feedback">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.confirm_password.label(class="form-label") }}
+        {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Repeat your password") }}
+        {% for e in form.confirm_password.errors %}
+          <div class="invalid-feedback">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2">
+        <i class="bi bi-person-plus"></i> {{ form.submit.label.text }}
+      </button>
+    </form>
+
+    <hr class="divider">
+    <p class="text-center mb-0" style="font-size:0.875rem; color:var(--text-secondary);">
+      Already have an account?
+      <a href="{{ url_for('login') }}" style="color:var(--accent); font-weight:600; text-decoration:none;">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

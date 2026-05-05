@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Sign In — BucketFlow{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <a href="{{ url_for('index') }}" style="text-decoration:none;">
+        <span style="font-size:2rem; color:var(--accent);">✦</span>
+      </a>
+      <h1 class="auth-title mt-2">WELCOME BACK</h1>
+      <p class="auth-subtitle">Sign in to pick up where you left off.</p>
+    </div>
+
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+        {% for e in form.email.errors %}
+          <div class="invalid-feedback">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Your password") }}
+        {% for e in form.password.errors %}
+          <div class="invalid-feedback">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2">
+        <i class="bi bi-box-arrow-in-right"></i> {{ form.submit.label.text }}
+      </button>
+    </form>
+
+    <hr class="divider">
+    <p class="text-center mb-0" style="font-size:0.875rem; color:var(--text-secondary);">
+      New here?
+      <a href="{{ url_for('register') }}" style="color:var(--accent); font-weight:600; text-decoration:none;">Create an account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

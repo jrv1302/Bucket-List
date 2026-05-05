@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BucketFlow{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Page Header -->
+  <div class="page-header d-flex align-items-end justify-content-between flex-wrap gap-3">
+    <div>
+      <h1 class="page-title">MY LISTS</h1>
+      <p class="page-subtitle">Hello, <strong>{{ current_user.username }}</strong> — here's your progress.</p>
+    </div>
+    <a href="{{ url_for('new_bucket_list') }}" class="btn btn-primary">
+      <i class="bi bi-plus-lg"></i> New Bucket List
+    </a>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="bi bi-collection"></i></div>
+      <div>
+        <div class="stat-value">{{ bucket_lists|length }}</div>
+        <div class="stat-label">Lists</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber"><i class="bi bi-list-check"></i></div>
+      <div>
+        <div class="stat-value">{{ total_items }}</div>
+        <div class="stat-label">Total Goals</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+      <div>
+        <div class="stat-value">{{ completed_items }}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon pink"><i class="bi bi-graph-up"></i></div>
+      <div>
+        <div class="stat-value">{% if total_items > 0 %}{{ ((completed_items / total_items) * 100)|int }}%{% else %}—{% endif %}</div>
+        <div class="stat-label">Overall Progress</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <form method="GET" action="{{ url_for('dashboard') }}" class="filter-bar">
+    <div class="search-input-wrapper">
+      <i class="bi bi-search"></i>
+      <input type="text" name="search" class="form-control" placeholder="Search lists..." value="{{ search }}">
+    </div>
+    <select name="category" class="form-select" style="width:auto; min-width:140px;">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if category_filter == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort" class="form-select" style="width:auto; min-width:130px;">
+      <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest First</option>
+      <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+      <option value="title" {% if sort == 'title' %}selected{% endif %}>A–Z Title</option>
+    </select>
+    <button type="submit" class="btn btn-outline-primary">
+      <i class="bi bi-funnel"></i> Filter
+    </button>
+    {% if search or category_filter %}
+    <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">
+      <i class="bi bi-x"></i> Clear
+    </a>
+    {% endif %}
+  </form>
+
+  <!-- Grid -->
+  {% if bucket_lists %}
+  <div class="row g-4">
+    {% for bl in bucket_lists %}
+    <div class="col-sm-6 col-lg-4">
+      <div class="d-flex flex-column h-100" style="position:relative;">
+        <a href="{{ url_for('view_bucket_list', list_id=bl.id) }}"
+           class="bl-card flex-grow-1"
+           style="--card-color: {{ bl.color }};">
+          <div class="bl-card-category">{{ bl.category }}</div>
+          <div class="bl-card-title">{{ bl.title }}</div>
+          {% if bl.description %}
+          <div class="bl-card-desc">{{ bl.description }}</div>
+          {% endif %}
+          <div class="bl-card-stats">
+            <span class="stat-badge">{{ bl.total_items }} goals</span>
+            {% if bl.completed_items > 0 %}
+            <span class="stat-badge completed"><i class="bi bi-check2"></i> {{ bl.completed_items }} done</span>
+            {% endif %}
+          </div>
+          <div class="progress">
+            <div class="progress-bar" style="width:{{ bl.progress }}%; --card-color:{{ bl.color }};"></div>
+          </div>
+          <div class="bl-card-footer">
+            <span class="bl-card-date">{{ bl.created_at.strftime('%b %d, %Y') }}</span>
+            <span style="font-size:0.78rem; font-weight:700; color:{{ bl.color }};">{{ bl.progress }}%</span>
+          </div>
+        </a>
+        <!-- Quick actions -->
+        <div style="position:absolute; top:12px; right:12px; display:flex; gap:5px;">
+          <a href="{{ url_for('edit_bucket_list', list_id=bl.id) }}" class="btn-sm-icon" title="Edit">
+            <i class="bi bi-pencil"></i>
+          </a>
+          <button class="btn-sm-icon danger"
+                  data-bs-toggle="modal" data-bs-target="#deleteModal"
+                  data-action="{{ url_for('delete_bucket_list', list_id=bl.id) }}"
+                  data-name="{{ bl.title }}" title="Delete">
+            <i class="bi bi-trash3"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">🪣</span>
+    <h3>NO LISTS YET</h3>
+    <p class="mb-4">{% if search %}No lists match your search.{% else %}Create your first bucket list and start dreaming big!{% endif %}</p>
+    {% if not search %}
+    <a href="{{ url_for('new_bucket_list') }}" class="btn btn-primary">
+      <i class="bi bi-plus-lg"></i> Create First List
+    </a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Delete List</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body py-3">
+        Are you sure you want to delete <strong id="deleteItemName"></strong>? This will permanently remove all items inside.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="POST">
+          <button type="submit" class="btn btn-danger"><i class="bi bi-trash3 me-1"></i>Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
